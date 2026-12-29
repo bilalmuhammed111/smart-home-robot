@@ -1,0 +1,566 @@
+<?xml version="1.0" ?>
+<robot name="home_robot">
+  <material name="c0">
+    <color rgba="0.949 0.949 0.949 1"/>
+  </material>
+  <material name="c1">
+    <color rgba="0.082 0.082 0.082 1"/>
+  </material>
+  <material name="c2">
+    <color rgba="0.180 0.180 0.180 1"/>
+  </material>
+  <material name="c3">
+    <color rgba="0.961 0.769 0.000 1"/>
+  </material>
+  <material name="c4">
+    <color rgba="0.118 0.565 1.000 1"/>
+  </material>
+  <material name="c5">
+    <color rgba="0.722 0.737 0.761 1"/>
+  </material>
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_2.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_5.stl"/>
+      </geometry>
+      <material name="c5"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/base_link_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0690"/>
+      <mass value="1.5"/>
+      <inertia ixx="0.004520" iyy="0.006160" izz="0.009384" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <link name="front_right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_3.stl"/>
+      </geometry>
+      <material name="c3"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_3.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_5.stl"/>
+      </geometry>
+      <material name="c5"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_right_wheel_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0000 -0.0075 0.0000"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000113" iyy="0.000141" izz="0.000113" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0.0650 -0.0750 0.0420"/>
+    <axis xyz="-0.0000 1.0000 0.0000"/>
+  </joint>
+  <link name="rear_right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_3.stl"/>
+      </geometry>
+      <material name="c3"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_3.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_5.stl"/>
+      </geometry>
+      <material name="c5"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_right_wheel_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000 -0.0075 0.0000"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000113" iyy="0.000141" izz="0.000113" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="-0.0650 -0.0750 0.0420"/>
+    <axis xyz="-0.0000 1.0000 0.0000"/>
+  </joint>
+  <link name="front_left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_3.stl"/>
+      </geometry>
+      <material name="c3"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_3.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_5.stl"/>
+      </geometry>
+      <material name="c5"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/front_left_wheel_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0000 0.0075 0.0000"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000113" iyy="0.000141" izz="0.000113" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0.0650 0.0750 0.0420"/>
+    <axis xyz="-0.0000 1.0000 0.0000"/>
+  </joint>
+  <link name="rear_left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_3.stl"/>
+      </geometry>
+      <material name="c3"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_3.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_5.stl"/>
+      </geometry>
+      <material name="c5"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/rear_left_wheel_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000 0.0075 0.0000"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000113" iyy="0.000141" izz="0.000113" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="-0.0650 0.0750 0.0420"/>
+    <axis xyz="-0.0000 1.0000 0.0000"/>
+  </joint>
+  <link name="torso_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_0.stl"/>
+      </geometry>
+      <material name="c0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_0.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_4.stl"/>
+      </geometry>
+      <material name="c4"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/torso_link_4.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0690"/>
+      <mass value="0.6"/>
+      <inertia ixx="0.002107" iyy="0.001877" izz="0.002080" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="torso_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="torso_link"/>
+    <origin xyz="0.0000 0.0000 0.1020"/>
+  </joint>
+  <link name="head_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_0.stl"/>
+      </geometry>
+      <material name="c0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_0.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_2.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_4.stl"/>
+      </geometry>
+      <material name="c4"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/head_link_4.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0045 0.0000 0.0570"/>
+      <mass value="0.35"/>
+      <inertia ixx="0.001261" iyy="0.000791" izz="0.001296" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="head_joint" type="revolute">
+    <parent link="torso_link"/>
+    <child link="head_link"/>
+    <origin xyz="0.0000 0.0000 0.1340"/>
+    <axis xyz="0.0000 0.0000 1.0000"/>
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.5"/>
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_0.stl"/>
+      </geometry>
+      <material name="c0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_0.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/upper_arm_link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0024 -0.0173 0.0208"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.000138" iyy="0.000096" izz="0.000083" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="upper_arm_joint" type="revolute">
+    <parent link="torso_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0.0000 -0.0800 0.1100"/>
+    <axis xyz="0.8768 0.4354 0.2042"/>
+    <limit lower="-1.0" upper="1.0" effort="2" velocity="1.5"/>
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_0.stl"/>
+      </geometry>
+      <material name="c0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_0.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/forearm_link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0130 -0.0154 -0.0267"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000124" iyy="0.000118" izz="0.000083" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="forearm_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.0100 -0.0450 0.0530"/>
+    <axis xyz="0.8768 0.4354 0.2042"/>
+    <limit lower="-1.0" upper="1.0" effort="2" velocity="1.5"/>
+  </joint>
+  <link name="hand_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_0.stl"/>
+      </geometry>
+      <material name="c0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_0.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/hand_link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0080 -0.0105 -0.0130"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.000059" iyy="0.000054" izz="0.000050" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="hand_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="hand_link"/>
+    <origin xyz="0.0350 -0.0400 -0.0650"/>
+    <axis xyz="0.8768 0.4354 0.2042"/>
+    <limit lower="-1.0" upper="1.0" effort="2" velocity="1.5"/>
+  </joint>
+  <link name="outer_finger_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/outer_finger_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/outer_finger_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/outer_finger_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/outer_finger_link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0105 -0.0085 -0.0233"/>
+      <mass value="0.02"/>
+      <inertia ixx="0.000006" iyy="0.000007" izz="0.000003" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="outer_finger_joint" type="revolute">
+    <parent link="hand_link"/>
+    <child link="outer_finger_link"/>
+    <origin xyz="0.0230 -0.0320 -0.0340"/>
+    <axis xyz="0.9091 0.0000 0.4167"/>
+    <limit lower="-0.4" upper="0.4" effort="2" velocity="1.5"/>
+  </joint>
+  <link name="inner_finger_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/inner_finger_link_1.stl"/>
+      </geometry>
+      <material name="c1"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/inner_finger_link_1.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/inner_finger_link_2.stl"/>
+      </geometry>
+      <material name="c2"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://home_robot_description/meshes/inner_finger_link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0106 0.0069 -0.0236"/>
+      <mass value="0.02"/>
+      <inertia ixx="0.000007" iyy="0.000007" izz="0.000003" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="inner_finger_joint" type="revolute">
+    <parent link="hand_link"/>
+    <child link="inner_finger_link"/>
+    <origin xyz="0.0230 -0.0140 -0.0340"/>
+    <axis xyz="0.9091 0.0000 0.4167"/>
+    <limit lower="-0.4" upper="0.4" effort="2" velocity="1.5"/>
+  </joint>
+</robot>
