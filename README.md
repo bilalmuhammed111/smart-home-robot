@@ -1,34 +1,63 @@
 # Smart Home Robot
 
-A home-assistant robot concept project containing an interactive 3D rover demo and a ROS 2 robot description with STL meshes.
+A home-assistant rover concept and ROS 2 robot description, with launch configurations for RViz2 and Gazebo Fortress.
 
-## Project contents
+## Repository layout
 
-- `Home Assistant Robot in 3D.html` — interactive browser-based 3D concept. Drag to rotate and scroll or pinch to zoom. It loads Three.js from a CDN, so an internet connection is needed.
-- `home_robot_description/` — ROS 2 `ament_cmake` package with the robot URDF and its mesh assets.
-- `AI Home Assistant Robot Infographic.png`, `Friendly Futuristic Robot Rover.png` — concept artwork.
-- `Screenshot 2026-12-29 144853.png`, `Screenshot 2026-12-29 144923.png`, `Screenshot 2026-12-29 144954.png` — project screenshots.
-- `Home Assistant Robot in 3D.md` and `claude pdf 1.pdf` — accompanying project notes and reference material.
+- `home_robot_description/` — ROS 2 package: URDF, STL meshes, RViz configuration, launch files, and a Gazebo world.
+- `assets/images/` — concept artwork and screenshots.
+- `demos/web/` — interactive browser-based 3D concept.
+- `docs/` — design notes and reference material.
 
-## View the 3D concept
+## Requirements
 
-Open `Home Assistant Robot in 3D.html` in a modern web browser. The demo uses Three.js from cdnjs.
-
-## Build the ROS 2 description package
-
-With ROS 2 and `colcon` installed and sourced, run these commands from the project root:
+The simulation setup targets **ROS 2 Humble and Gazebo Fortress**. Install ROS 2 `colcon` and the following ROS packages in a sourced ROS environment:
 
 ```bash
-colcon build --packages-select home_robot_description
+sudo apt install python3-colcon-common-extensions \
+  ros-humble-robot-state-publisher \
+  ros-humble-joint-state-publisher-gui ros-humble-rviz2 \
+  ros-humble-ros-gz-sim ros-humble-ros-gz-bridge \
+  ros-humble-geometry-msgs ros-humble-nav-msgs \
+  ros-humble-sensor-msgs ros-humble-rosgraph-msgs ros-humble-tf2-msgs
+```
+
+## Build
+
+From the repository root in a ROS 2 Humble environment:
+
+```bash
+colcon build --symlink-install --packages-select home_robot_description
 source install/setup.bash
 ```
 
-The package installs `urdf/` and `meshes/` under the package share directory. The URDF can be found at `home_robot_description/urdf/home_robot.urdf`.
+## Visualize in RViz2
 
-## Scope
+```bash
+ros2 launch home_robot_description display.launch.py
+```
 
-This repository contains a robot model and concept materials. It does not currently include robot control software, sensor integrations, or a launch file.
+The launch file starts `robot_state_publisher`, joint sliders, and RViz2 with the included display configuration. Move the sliders to inspect the head and arm joints.
 
-## License
+## Simulate in Gazebo Fortress
 
-No license has been specified yet. Unless a license is added, standard copyright applies and reuse is not granted by this repository.
+```bash
+ros2 launch home_robot_description gazebo.launch.py
+```
+
+The launch file starts the included test world, spawns the robot, and bridges the simulation clock, odometry, and velocity command. Drive the four-wheel base by publishing a `geometry_msgs/msg/Twist` to `/cmd_vel`; for example:
+
+```bash
+ros2 topic pub --rate 5 /cmd_vel geometry_msgs/msg/Twist \
+  "{linear: {x: 0.1}, angular: {z: 0.0}}"
+```
+
+Stop the command with `Ctrl+C`. The model uses the Fortress differential-drive system plugin; arm and head joints are modeled in the URDF for visualization.
+
+## Browser demo and project materials
+
+Open [the web demo](demos/web/index.html) in a modern browser. It loads Three.js from a CDN, so an internet connection is required. Artwork and screenshots are in `assets/images/`; design notes and the supplied reference PDF are in `docs/`.
+
+## Scope and license
+
+This repository contains the robot model, visualization/simulation setup, and concept materials. It does not include physical robot drivers, autonomous navigation, or sensor hardware integrations. No reuse license has been granted.
